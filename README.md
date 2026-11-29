@@ -44,7 +44,13 @@ Because `rs-keybinds` links against `gtk4` and `gtk4-layer-shell`, install the s
   sudo dnf install gtk4-devel gtk4-layer-shell-devel pkgconfig
   ```
 
-Then install from GitHub:
+Then install from crates.io:
+
+```sh
+cargo install rs-keybinds
+```
+
+Or install the latest commit directly from GitHub:
 
 ```sh
 cargo install --git https://github.com/annmaro/rs-keybinds
