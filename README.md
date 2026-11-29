@@ -27,6 +27,33 @@ nix build
 nix develop
 ```
 
+To install via your system flake:
+
+1. Add `rs-keybinds` to your `flake.nix` inputs (and pass `inputs` via `specialArgs` / `extraSpecialArgs`):
+
+   ```nix
+   inputs.rs-keybinds = {
+     url = "github:annmaro/rs-keybinds";
+     inputs.nixpkgs.follows = "nixpkgs";
+   };
+   ```
+
+2. Add the package in your NixOS module (`configuration.nix`):
+
+   ```nix
+   environment.systemPackages = [
+     inputs.rs-keybinds.packages.${pkgs.stdenv.hostPlatform.system}.default
+   ];
+   ```
+
+3. Or in your Home Manager module (`home.nix`):
+
+   ```nix
+   home.packages = [
+     inputs.rs-keybinds.packages.${pkgs.stdenv.hostPlatform.system}.default
+   ];
+   ```
+
 ### Cargo
 
 Because `rs-keybinds` links against `gtk4` and `gtk4-layer-shell`, install the system development headers and `pkg-config` first:
@@ -63,10 +90,6 @@ A `PKGBUILD` is included in the repository:
 ```sh
 makepkg -si
 ```
-
-### Prebuilt Binaries
-
-Download the latest `.tar.gz` archive from the [GitHub Releases](https://github.com/annmaro/rs-keybinds/releases) page.
 
 ## Configuration
 
