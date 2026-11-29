@@ -1,0 +1,19 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
+# Nix
+/result
+/result-*
+.direnv/
+
+# Arch makepkg / release archives
+/pkg/
+*.tar.gz
+*.pkg.tar.zst
+*.pkg.tar.xz
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo

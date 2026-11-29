@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Keybindings Cheatsheet
+Comment=GTK4 layer-shell keybindings cheatsheet modal
+Exec=rs-keybinds
+Icon=preferences-desktop-keyboard-shortcuts
+Terminal=false
+Categories=Utility;
+Keywords=keybindings;shortcuts;cheatsheet;wayland;

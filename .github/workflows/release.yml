@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libgtk-4-dev \
+            libgtk4-layer-shell-dev
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Package release archive
+        run: |
+          TAG_NAME="${GITHUB_REF#refs/tags/}"
+          ARCHIVE_DIR="rs-keybinds-${TAG_NAME}-x86_64-linux"
+          mkdir -p "${ARCHIVE_DIR}"
+
+          # Copy binary and assets
+          cp target/release/rs-keybinds "${ARCHIVE_DIR}/"
+          cp default-config.toml "${ARCHIVE_DIR}/"
+          cp style.css "${ARCHIVE_DIR}/"
+          cp rs-keybinds.desktop "${ARCHIVE_DIR}/"
+          [ -f README.md ] && cp README.md "${ARCHIVE_DIR}/"
+          [ -f LICENSE ] && cp LICENSE "${ARCHIVE_DIR}/"
+
+          tar -czvf "${ARCHIVE_DIR}.tar.gz" "${ARCHIVE_DIR}"
+          echo "ARCHIVE_NAME=${ARCHIVE_DIR}.tar.gz" >> $GITHUB_ENV
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ARCHIVE_NAME }}
+          generate_release_notes: true

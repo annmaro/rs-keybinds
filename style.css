@@ -1,0 +1,220 @@
+/* Fallback palette (overridden by ~/.config/rs-keybinds/colors.css when present) */
+@define-color surface rgba(20, 27, 24, 0.78);
+@define-color on_surface #dde8e1;
+@define-color on_surface_variant #6d7872;
+@define-color primary #63dbb5;
+@define-color on_primary #121815;
+@define-color outline rgba(221, 232, 225, 0.12);
+
+window.keybinds-overlay {
+  background-color: transparent;
+}
+
+.backdrop {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.modal-card {
+  background-color: @surface;
+  color: @on_surface;
+  border-radius: 20px;
+  border: 1px solid alpha(@primary, 0.22);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* Header */
+.modal-header {
+  padding: 10px 20px 10px 24px;
+  border-bottom: 1px solid alpha(@on_surface, 0.08);
+}
+
+.header-icon {
+  color: @primary;
+  font-size: 20px;
+}
+
+.header-title {
+  color: @on_surface;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.search-box {
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 0 10px 0 12px;
+  min-width: 280px;
+  min-height: 36px;
+}
+
+.search-box:focus-within {
+  border-color: @primary;
+}
+
+.search-icon {
+  color: @on_surface_variant;
+  font-size: 14px;
+}
+
+.search-entry,
+.search-entry:focus,
+.search-entry:focus-within,
+.search-entry > text {
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  outline-width: 0;
+  box-shadow: none;
+  padding: 0;
+  color: @on_surface;
+  font-size: 14px;
+  caret-color: @primary;
+}
+
+.search-entry text selection {
+  background-color: @primary;
+  color: @on_primary;
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  outline-width: 0;
+  color: @on_surface_variant;
+  font-size: 14px;
+  padding: 2px 4px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.clear-btn:hover {
+  color: @on_surface;
+}
+
+.close-btn {
+  background-color: alpha(@primary, 0.18);
+  color: @primary;
+  border: 1px solid alpha(@primary, 0.45);
+  border-radius: 14px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+  outline-width: 0;
+}
+
+.close-btn:hover {
+  background-color: alpha(@primary, 0.35);
+}
+
+/* Sidebar */
+.sidebar {
+  min-width: 175px;
+  padding: 12px;
+  border-right: 1px solid alpha(@on_surface, 0.08);
+}
+
+.cat-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-height: 24px;
+  color: @on_surface_variant;
+  font-size: 14px;
+  box-shadow: none;
+  outline: none;
+  outline-width: 0;
+}
+
+.cat-btn:hover {
+  background-color: alpha(@primary, 0.08);
+  color: @on_surface;
+}
+
+.cat-btn.active {
+  background-color: alpha(@primary, 0.14);
+  border-color: alpha(@primary, 0.28);
+  color: @primary;
+  font-weight: 700;
+}
+
+.cat-icon {
+  font-size: 16px;
+}
+
+.sidebar-hint {
+  color: @on_surface_variant;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* Main list area */
+.content-subheader {
+  padding: 10px 24px;
+  min-height: 28px;
+  border-bottom: 1px solid alpha(@on_surface, 0.08);
+}
+
+.content-title {
+  color: @on_surface;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.count-badge {
+  background-color: alpha(@primary, 0.15);
+  color: @primary;
+  border-radius: 11px;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bind-list {
+  background: transparent;
+}
+
+.bind-list row {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.bind-list row:hover {
+  background-color: alpha(@primary, 0.08);
+}
+
+.bind-row {
+  padding: 8px 24px;
+  min-height: 28px;
+}
+
+.bind-subcat {
+  color: @on_surface_variant;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 85px;
+}
+
+.bind-desc {
+  color: @on_surface;
+  font-size: 15px;
+}
+
+.kbd-badge {
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 1px solid alpha(@primary, 0.25);
+  border-radius: 6px;
+  padding: 3px 10px;
+  color: @primary;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 14px;
+  font-weight: 700;
+}

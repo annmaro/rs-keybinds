@@ -1,0 +1,253 @@
+# Default rs-keybinds configuration
+# Place a custom config at ~/.config/rs-keybinds/config.toml
+
+[[categories]]
+id = "All"
+name = "All Binds"
+icon = "󰄲"
+
+[[categories]]
+id = "Launch"
+name = "Launch"
+icon = "󱓞"
+
+[[categories]]
+id = "Windows"
+name = "Windows"
+icon = "󰍹"
+
+[[categories]]
+id = "Layout"
+name = "Layout"
+icon = "󰕰"
+
+[[categories]]
+id = "System"
+name = "System"
+icon = "󰒓"
+
+[[categories]]
+id = "Media"
+name = "Media & Audio"
+icon = "󰝚"
+
+[[categories]]
+id = "Neovim"
+name = "Neovim"
+icon = ""
+
+# Apps & Launch
+[[binds]]
+key = "Mod + Return"
+desc = "Open Foot terminal"
+cat = "Launch"
+subcat = "Terminal"
+
+[[binds]]
+key = "Mod + T"
+desc = "Open Foot terminal"
+cat = "Launch"
+subcat = "Terminal"
+
+[[binds]]
+key = "Mod + Space"
+desc = "Open Application Launcher"
+cat = "Launch"
+subcat = "Apps"
+
+[[binds]]
+key = "Mod + D"
+desc = "Open File Manager"
+cat = "Launch"
+subcat = "Apps"
+
+[[binds]]
+key = "Mod + F"
+desc = "Open Firefox browser"
+cat = "Launch"
+subcat = "Apps"
+
+[[binds]]
+key = "Mod + C"
+desc = "Open Neovim (Terminal)"
+cat = "Launch"
+subcat = "Editor"
+
+[[binds]]
+key = "Mod + Alt + K"
+desc = "Toggle Keybindings Cheat Sheet"
+cat = "Launch"
+subcat = "Hints"
+
+# Windows
+[[binds]]
+key = "Mod + Q"
+desc = "Close focused window"
+cat = "Windows"
+subcat = "Actions"
+
+[[binds]]
+key = "Mod + Shift + V"
+desc = "Toggle floating state"
+cat = "Windows"
+subcat = "Layout"
+
+[[binds]]
+key = "Mod + Shift + M"
+desc = "Toggle window width preset (full/half)"
+cat = "Windows"
+subcat = "Size"
+
+[[binds]]
+key = "Mod + Shift + N"
+desc = "Toggle maximize screen overlay"
+cat = "Windows"
+subcat = "Size"
+
+[[binds]]
+key = "Mod + Shift + H"
+desc = "Swap window left"
+cat = "Windows"
+subcat = "Swap"
+
+[[binds]]
+key = "Mod + Shift + L"
+desc = "Swap window right"
+cat = "Windows"
+subcat = "Swap"
+
+[[binds]]
+key = "Mod + Shift + J"
+desc = "Swap window down"
+cat = "Windows"
+subcat = "Swap"
+
+[[binds]]
+key = "Mod + Shift + K"
+desc = "Swap window up"
+cat = "Windows"
+subcat = "Swap"
+
+# Layout
+[[binds]]
+key = "Mod + N"
+desc = "Switch next layout"
+cat = "Layout"
+subcat = "Layouts"
+
+[[binds]]
+key = "Mod + Tab"
+desc = "Toggle overview"
+cat = "Layout"
+subcat = "Modes"
+
+[[binds]]
+key = "Mod + H"
+desc = "Focus column left"
+cat = "Layout"
+subcat = "Focus"
+
+[[binds]]
+key = "Mod + L"
+desc = "Focus column right"
+cat = "Layout"
+subcat = "Focus"
+
+[[binds]]
+key = "Mod + K"
+desc = "Focus window up"
+cat = "Layout"
+subcat = "Focus"
+
+[[binds]]
+key = "Mod + J"
+desc = "Focus window down"
+cat = "Layout"
+subcat = "Focus"
+
+[[binds]]
+key = "Mod + 1 .. 9"
+desc = "Switch to workspace 1 through 9"
+cat = "Layout"
+subcat = "Workspaces"
+
+# System
+[[binds]]
+key = "Mod + Shift + E"
+desc = "Toggle Logout Menu"
+cat = "System"
+subcat = "Session"
+
+[[binds]]
+key = "Mod + Ctrl + L"
+desc = "Lock screen"
+cat = "System"
+subcat = "Session"
+
+[[binds]]
+key = "Mod + R"
+desc = "Reload compositor config"
+cat = "System"
+subcat = "Config"
+
+[[binds]]
+key = "Mod + Shift + S"
+desc = "Capture interactive area selection"
+cat = "System"
+subcat = "Screenshot"
+
+# Media & Audio
+[[binds]]
+key = "XF86AudioRaiseVolume"
+desc = "Increase volume 5%"
+cat = "Media"
+subcat = "Volume"
+
+[[binds]]
+key = "XF86AudioLowerVolume"
+desc = "Decrease volume 5%"
+cat = "Media"
+subcat = "Volume"
+
+[[binds]]
+key = "XF86AudioMute"
+desc = "Toggle audio output mute"
+cat = "Media"
+subcat = "Volume"
+
+[[binds]]
+key = "XF86AudioPlay"
+desc = "Play / Pause current media track"
+cat = "Media"
+subcat = "Playback"
+
+# Neovim
+[[binds]]
+key = "Space + e"
+desc = "Toggle File Explorer"
+cat = "Neovim"
+subcat = "Explorer"
+
+[[binds]]
+key = "Space + w"
+desc = "Save file"
+cat = "Neovim"
+subcat = "Actions"
+
+[[binds]]
+key = "Space + q"
+desc = "Quit window"
+cat = "Neovim"
+subcat = "Actions"
+
+[[binds]]
+key = "Space + f f"
+desc = "Find Files"
+cat = "Neovim"
+subcat = "Find"
+
+[[binds]]
+key = "Space + s g"
+desc = "Grep in Workspace"
+cat = "Neovim"
+subcat = "Search"

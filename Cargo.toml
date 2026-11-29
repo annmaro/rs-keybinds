@@ -1,0 +1,29 @@
+[package]
+name = "rs-keybinds"
+version = "0.1.0"
+edition = "2021"
+description = "A lightweight GTK4 layer-shell keybindings cheatsheet modal"
+license = "MIT"
+repository = "https://github.com/annmaro/rs-keybinds"
+homepage = "https://github.com/annmaro/rs-keybinds"
+readme = "README.md"
+keywords = ["wayland", "keybindings", "gtk4", "layer-shell", "cheatsheet"]
+categories = ["command-line-utilities", "gui"]
+
+# Explicitly ensure bundled config & styles are packaged for crates.io
+include = [
+  "src/**/*",
+  "Cargo.toml",
+  "default-config.toml",
+  "style.css",
+  "rs-keybinds.desktop",
+  "README.md",
+  "LICENSE",
+]
+
+[dependencies]
+gtk4 = "0.10"
+gtk4-layer-shell = "0.6"
+relm4 = "0.10"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
