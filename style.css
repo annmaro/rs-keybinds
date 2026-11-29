@@ -11,7 +11,7 @@ window.keybinds-overlay {
 }
 
 .backdrop {
-  background-color: rgba(0, 0, 0, 0.25);
+  background-color: transparent;
 }
 
 .modal-card {
@@ -19,7 +19,7 @@ window.keybinds-overlay {
   color: @on_surface;
   border-radius: 20px;
   border: 1px solid alpha(@primary, 0.22);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
 }
 
 /* Header */
@@ -139,8 +139,9 @@ window.keybinds-overlay {
 }
 
 .cat-btn.active {
-  background-color: alpha(@primary, 0.14);
-  border-color: alpha(@primary, 0.28);
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
   color: @primary;
   font-weight: 700;
 }
