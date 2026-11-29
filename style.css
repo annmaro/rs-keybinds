@@ -30,7 +30,9 @@ window.keybinds-overlay {
 
 .header-icon {
   color: @primary;
+  font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 20px;
+  padding: 0 2px;
 }
 
 .header-title {
@@ -54,7 +56,9 @@ window.keybinds-overlay {
 
 .search-icon {
   color: @on_surface_variant;
+  font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 14px;
+  padding: 0 2px;
 }
 
 .search-entry,
@@ -85,6 +89,7 @@ window.keybinds-overlay {
   outline: none;
   outline-width: 0;
   color: @on_surface_variant;
+  font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 14px;
   padding: 2px 4px;
   min-height: 0;
@@ -115,8 +120,8 @@ window.keybinds-overlay {
 
 /* Sidebar */
 .sidebar {
-  min-width: 175px;
-  padding: 12px;
+  min-width: 200px;
+  padding: 14px;
   border-right: 1px solid alpha(@on_surface, 0.08);
 }
 
@@ -124,8 +129,8 @@ window.keybinds-overlay {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
-  padding: 8px 12px;
-  min-height: 24px;
+  padding: 9px 12px;
+  min-height: 32px;
   color: @on_surface_variant;
   font-size: 14px;
   box-shadow: none;
@@ -147,7 +152,9 @@ window.keybinds-overlay {
 }
 
 .cat-icon {
+  font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 16px;
+  padding: 0 2px;
 }
 
 .sidebar-hint {
@@ -158,8 +165,8 @@ window.keybinds-overlay {
 
 /* Main list area */
 .content-subheader {
-  padding: 10px 24px;
-  min-height: 28px;
+  padding: 12px 24px;
+  min-height: 32px;
   border-bottom: 1px solid alpha(@on_surface, 0.08);
 }
 
@@ -173,7 +180,7 @@ window.keybinds-overlay {
   background-color: alpha(@primary, 0.15);
   color: @primary;
   border-radius: 11px;
-  padding: 2px 10px;
+  padding: 4px 10px;
   font-size: 13px;
   font-weight: 700;
 }
@@ -193,15 +200,15 @@ window.keybinds-overlay {
 }
 
 .bind-row {
-  padding: 8px 24px;
-  min-height: 28px;
+  padding: 9px 24px;
+  min-height: 32px;
 }
 
 .bind-subcat {
   color: @on_surface_variant;
   font-size: 13px;
   font-weight: 700;
-  min-width: 85px;
+  min-width: 115px;
 }
 
 .bind-desc {
@@ -213,7 +220,7 @@ window.keybinds-overlay {
   background-color: rgba(0, 0, 0, 0.35);
   border: 1px solid alpha(@primary, 0.25);
   border-radius: 6px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   color: @primary;
   font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 14px;

@@ -1,4 +1,6 @@
 use gtk4::gdk;
+use gtk4::gio;
+use gtk4::glib;
 use gtk4::prelude::*;
 use gtk4::{self as gtk};
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
@@ -9,53 +11,83 @@ use crate::config::{config_dir, BindEntry, Category, Config};
 
 const DEFAULT_CSS: &str = include_str!("../../style.css");
 
-struct BindRow {
-    entry: BindEntry,
-}
+fn build_bind_list_view(store: &gio::ListStore) -> gtk::ListView {
+    let selection = gtk::NoSelection::new(Some(store.clone()));
+    let factory = gtk::SignalListItemFactory::new();
 
-#[relm4::factory]
-impl FactoryComponent for BindRow {
-    type Init = BindEntry;
-    type Input = ();
-    type Output = ();
-    type CommandOutput = ();
-    type ParentWidget = gtk::ListBox;
+    factory.connect_setup(|_, obj| {
+        let Some(list_item) = obj.downcast_ref::<gtk::ListItem>() else {
+            return;
+        };
 
-    view! {
-        #[root]
-        gtk::Box {
-            add_css_class: "bind-row",
-            set_orientation: gtk::Orientation::Horizontal,
-            set_spacing: 16,
-            set_hexpand: true,
+        let row = gtk::Box::builder()
+            .css_classes(["bind-row"])
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(16)
+            .hexpand(true)
+            .build();
 
-            gtk::Label {
-                add_css_class: "bind-subcat",
-                set_label: if self.entry.subcat.is_empty() { &self.entry.cat } else { &self.entry.subcat },
-                set_xalign: 0.0,
-                set_width_request: 85,
-                set_ellipsize: gtk::pango::EllipsizeMode::End,
-            },
+        let subcat_label = gtk::Label::builder()
+            .css_classes(["bind-subcat"])
+            .xalign(0.0)
+            .valign(gtk::Align::Center)
+            .width_request(115)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .build();
 
-            gtk::Label {
-                add_css_class: "bind-desc",
-                set_label: &self.entry.desc,
-                set_xalign: 0.0,
-                set_hexpand: true,
-                set_ellipsize: gtk::pango::EllipsizeMode::End,
-            },
+        let desc_label = gtk::Label::builder()
+            .css_classes(["bind-desc"])
+            .xalign(0.0)
+            .valign(gtk::Align::Center)
+            .hexpand(true)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .build();
 
-            gtk::Label {
-                add_css_class: "kbd-badge",
-                set_label: &self.entry.key,
-                set_valign: gtk::Align::Center,
-            },
-        }
-    }
+        let key_label = gtk::Label::builder()
+            .css_classes(["kbd-badge"])
+            .valign(gtk::Align::Center)
+            .build();
 
-    fn init_model(entry: Self::Init, _index: &DynamicIndex, _sender: FactorySender<Self>) -> Self {
-        Self { entry }
-    }
+        row.append(&subcat_label);
+        row.append(&desc_label);
+        row.append(&key_label);
+        list_item.set_child(Some(&row));
+    });
+
+    factory.connect_bind(|_, obj| {
+        let Some(list_item) = obj.downcast_ref::<gtk::ListItem>() else {
+            return;
+        };
+        let Some(item) = list_item.item().and_downcast::<glib::BoxedAnyObject>() else {
+            return;
+        };
+        let entry = item.borrow::<BindEntry>();
+        let Some(row) = list_item.child().and_downcast::<gtk::Box>() else {
+            return;
+        };
+        let Some(subcat_label) = row.first_child().and_downcast::<gtk::Label>() else {
+            return;
+        };
+        let Some(desc_label) = subcat_label.next_sibling().and_downcast::<gtk::Label>() else {
+            return;
+        };
+        let Some(key_label) = desc_label.next_sibling().and_downcast::<gtk::Label>() else {
+            return;
+        };
+
+        let subcat_text = if entry.subcat.is_empty() {
+            entry.cat.as_str()
+        } else {
+            entry.subcat.as_str()
+        };
+        subcat_label.set_label(subcat_text);
+        desc_label.set_label(&entry.desc);
+        key_label.set_label(&entry.key);
+    });
+
+    let list_view = gtk::ListView::new(Some(selection), Some(factory));
+    list_view.add_css_class("bind-list");
+    list_view
 }
 
 struct CategoryButton {
@@ -92,11 +124,15 @@ impl FactoryComponent for CategoryButton {
                     add_css_class: "cat-icon",
                     set_label: &self.category.icon,
                     set_visible: !self.category.icon.is_empty(),
+                    set_xalign: 0.5,
+                    set_valign: gtk::Align::Center,
+                    set_width_request: 22,
                 },
 
                 gtk::Label {
                     set_label: &self.category.name,
                     set_xalign: 0.0,
+                    set_valign: gtk::Align::Center,
                     set_hexpand: true,
                     set_ellipsize: gtk::pango::EllipsizeMode::End,
                 },
@@ -124,7 +160,8 @@ pub struct AppModel {
     current_category_id: String,
     search_query: String,
     category_buttons: FactoryVecDeque<CategoryButton>,
-    rows: FactoryVecDeque<BindRow>,
+    bind_store: gio::ListStore,
+    visible_count: usize,
     search_entry: gtk::Entry,
 }
 
@@ -148,13 +185,16 @@ impl AppModel {
 
     fn rebuild_rows(&mut self) {
         let query_lower = self.search_query.trim().to_lowercase();
-        let mut guard = self.rows.guard();
-        guard.clear();
-        for entry in &self.config.binds {
-            if entry.matches(&self.current_category_id, &query_lower) {
-                guard.push_back(entry.clone());
-            }
-        }
+        let items: Vec<glib::BoxedAnyObject> = self
+            .config
+            .binds
+            .iter()
+            .filter(|entry| entry.matches(&self.current_category_id, &query_lower))
+            .cloned()
+            .map(glib::BoxedAnyObject::new)
+            .collect();
+        self.visible_count = items.len();
+        self.bind_store.splice(0, self.bind_store.n_items(), &items);
     }
 
     fn sync_category_buttons(&mut self) {
@@ -195,7 +235,7 @@ impl SimpleComponent for AppModel {
                     set_halign: gtk::Align::Center,
                     set_valign: gtk::Align::Center,
                     set_vexpand: true,
-                    set_size_request: (1060, 680),
+                    set_size_request: (1220, 780),
                     set_overflow: gtk::Overflow::Hidden,
 
                     // Header Bar
@@ -274,7 +314,7 @@ impl SimpleComponent for AppModel {
                             set_spacing: 4,
                             set_hexpand: false,
                             set_vexpand: true,
-                            set_width_request: 185,
+                            set_width_request: 210,
 
                             #[local_ref]
                             category_box -> gtk::Box {
@@ -318,7 +358,7 @@ impl SimpleComponent for AppModel {
                                     add_css_class: "count-badge",
                                     set_valign: gtk::Align::Center,
                                     #[watch]
-                                    set_label: &format!("{} bindings", model.rows.len()),
+                                    set_label: &format!("{} bindings", model.visible_count),
                                 },
                             },
 
@@ -329,10 +369,7 @@ impl SimpleComponent for AppModel {
                                 set_hscrollbar_policy: gtk::PolicyType::Never,
 
                                 #[local_ref]
-                                bind_list -> gtk::ListBox {
-                                    add_css_class: "bind-list",
-                                    set_selection_mode: gtk::SelectionMode::None,
-                                },
+                                bind_list -> gtk::ListView {},
                             },
                         },
                     },
@@ -346,6 +383,9 @@ impl SimpleComponent for AppModel {
         root: Self::Root,
         sender: ComponentSender<Self>,
     ) -> ComponentParts<Self> {
+        if let Some(settings) = gtk::Settings::default() {
+            settings.set_gtk_hint_font_metrics(true);
+        }
         load_css();
 
         // Configure gtk4-layer-shell
@@ -377,9 +417,8 @@ impl SimpleComponent for AppModel {
             }
         }
 
-        let rows = FactoryVecDeque::builder()
-            .launch(gtk::ListBox::default())
-            .detach();
+        let bind_store = gio::ListStore::new::<glib::BoxedAnyObject>();
+        let bind_list = build_bind_list_view(&bind_store);
 
         let search_entry = gtk::Entry::new();
 
@@ -388,13 +427,13 @@ impl SimpleComponent for AppModel {
             current_category_id: initial_category,
             search_query: String::new(),
             category_buttons,
-            rows,
+            bind_store,
+            visible_count: 0,
             search_entry: search_entry.clone(),
         };
         model.rebuild_rows();
 
         let category_box = model.category_buttons.widget();
-        let bind_list = model.rows.widget();
         let widgets = view_output!();
 
         // Dismiss on Escape key
